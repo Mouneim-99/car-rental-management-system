@@ -1,0 +1,298 @@
+--Data Manipulation, this script inserts the test data into the tables : 
+
+--City table :here we inserted all the cities of algeria with their id(willaya number) and name(in french):
+INSERT INTO City (City_id, City_name) VALUES (1, 'Adrar');
+INSERT INTO City (City_id, City_name) VALUES (2, 'Chlef');
+INSERT INTO City (City_id, City_name) VALUES (3, 'Laghouat');
+INSERT INTO City (City_id, City_name) VALUES (4, 'Oum El Bouaghi');
+INSERT INTO City (City_id, City_name) VALUES (5, 'Batna');
+INSERT INTO City (City_id, City_name) VALUES (6, 'Béjaïa');
+INSERT INTO City (City_id, City_name) VALUES (7, 'Biskra');
+INSERT INTO City (City_id, City_name) VALUES (8, 'Béchar');
+INSERT INTO City (City_id, City_name) VALUES (9, 'Blida');
+INSERT INTO City (City_id, City_name) VALUES (10, 'Bouira');
+INSERT INTO City (City_id, City_name) VALUES (11, 'Tamanghasset');
+INSERT INTO City (City_id, City_name) VALUES (12, 'Tébessa');
+INSERT INTO City (City_id, City_name) VALUES (13, 'Tlemcen');
+INSERT INTO City (City_id, City_name) VALUES (14, 'Tiaret');
+INSERT INTO City (City_id, City_name) VALUES (15, 'Tizi Ouzou');
+INSERT INTO City (City_id, City_name) VALUES (16, 'Algiers');
+INSERT INTO City (City_id, City_name) VALUES (17, 'Djelfa');
+INSERT INTO City (City_id, City_name) VALUES (18, 'Jijel');
+INSERT INTO City (City_id, City_name) VALUES (19, 'Sétif');
+INSERT INTO City (City_id, City_name) VALUES (20, 'Saïda');
+INSERT INTO City (City_id, City_name) VALUES (21, 'Skikda');
+INSERT INTO City (City_id, City_name) VALUES (22, 'Sidi Bel Abbès');
+INSERT INTO City (City_id, City_name) VALUES (23, 'Annaba');
+INSERT INTO City (City_id, City_name) VALUES (24, 'Guelma');
+INSERT INTO City (City_id, City_name) VALUES (25, 'Constantine');
+INSERT INTO City (City_id, City_name) VALUES (26, 'Médéa');
+INSERT INTO City (City_id, City_name) VALUES (27, 'Mostaganem');
+INSERT INTO City (City_id, City_name) VALUES (28, 'M''Sila');
+INSERT INTO City (City_id, City_name) VALUES (29, 'Mascara');
+INSERT INTO City (City_id, City_name) VALUES (30, 'Ouargla');
+INSERT INTO City (City_id, City_name) VALUES (31, 'Oran');
+INSERT INTO City (City_id, City_name) VALUES (32, 'El Bayadh');
+INSERT INTO City (City_id, City_name) VALUES (33, 'Illizi');
+INSERT INTO City (City_id, City_name) VALUES (34, 'Bordj Bou Arréridj');
+INSERT INTO City (City_id, City_name) VALUES (35, 'Boumerdès');
+INSERT INTO City (City_id, City_name) VALUES (36, 'El Tarf');
+INSERT INTO City (City_id, City_name) VALUES (37, 'Tindouf');
+INSERT INTO City (City_id, City_name) VALUES (38, 'Tissemsilt');
+INSERT INTO City (City_id, City_name) VALUES (39, 'El Oued');
+INSERT INTO City (City_id, City_name) VALUES (40, 'Khenchela');
+INSERT INTO City (City_id, City_name) VALUES (41, 'Souk Ahras');
+INSERT INTO City (City_id, City_name) VALUES (42, 'Tipaza');
+INSERT INTO City (City_id, City_name) VALUES (43, 'Mila');
+INSERT INTO City (City_id, City_name) VALUES (44, 'Aïn Defla');
+INSERT INTO City (City_id, City_name) VALUES (45, 'Naâma');
+INSERT INTO City (City_id, City_name) VALUES (46, 'Aïn Témouchent');
+INSERT INTO City (City_id, City_name) VALUES (47, 'Ghardaïa');
+INSERT INTO City (City_id, City_name) VALUES (48, 'Relizane');
+INSERT INTO City (City_id, City_name) VALUES (49, 'Timimoun');
+INSERT INTO City (City_id, City_name) VALUES (50, 'Bordj Badji Mokhtar');
+INSERT INTO City (City_id, City_name) VALUES (51, 'Ouled Djellal');
+INSERT INTO City (City_id, City_name) VALUES (52, 'Beni Abbas');
+INSERT INTO City (City_id, City_name) VALUES (53, 'In Salah');
+INSERT INTO City (City_id, City_name) VALUES (54, 'In Guezzam');
+INSERT INTO City (City_id, City_name) VALUES (55, 'Touggourt');
+INSERT INTO City (City_id, City_name) VALUES (56, 'Djanet');
+INSERT INTO City (City_id, City_name) VALUES (57, 'El M''Ghaier');
+INSERT INTO City (City_id, City_name) VALUES (58, 'El Meniaa');
+INSERT INTO City (City_id, City_name) VALUES (59, 'Aflou');
+INSERT INTO City (City_id, City_name) VALUES (60, 'Barika');
+INSERT INTO City (City_id, City_name) VALUES (61, 'El Kantara');
+INSERT INTO City (City_id, City_name) VALUES (62, 'Bir El Ater');
+INSERT INTO City (City_id, City_name) VALUES (63, 'El Aricha');
+INSERT INTO City (City_id, City_name) VALUES (64, 'Ksar Chellala');
+INSERT INTO City (City_id, City_name) VALUES (65, 'Aïn Oussera');
+INSERT INTO City (City_id, City_name) VALUES (66, 'Messaad');
+INSERT INTO City (City_id, City_name) VALUES (67, 'Ksar El Boukhari');
+INSERT INTO City (City_id, City_name) VALUES (68, 'Bou Saâda');
+INSERT INTO City (City_id, City_name) VALUES (69, 'El Abiodh Sidi Cheikh');
+
+--Agency table : here we inserted 10 agencies with their code, name, address, manager name and the city id where they are located:
+INSERT INTO Agency (A_code, A_name, A_address, A_managerName, City_id) VALUES ('A001', 'Rental Agency 01', 'Main street 01', 'Manager 01', 1);
+INSERT INTO Agency (A_code, A_name, A_address, A_managerName, City_id) VALUES ('A002', 'Rental Agency 02', 'Main street 02', 'Manager 02', 2);
+INSERT INTO Agency (A_code, A_name, A_address, A_managerName, City_id) VALUES ('A003', 'Rental Agency 03', 'Main street 03', 'Manager 03', 3);
+INSERT INTO Agency (A_code, A_name, A_address, A_managerName, City_id) VALUES ('A004', 'Rental Agency 04', 'Main street 04', 'Manager 04', 4);
+INSERT INTO Agency (A_code, A_name, A_address, A_managerName, City_id) VALUES ('A005', 'Rental Agency 05', 'Main street 05', 'Manager 05', 5);
+INSERT INTO Agency (A_code, A_name, A_address, A_managerName, City_id) VALUES ('A006', 'Rental Agency 06', 'Main street 06', 'Manager 06', 6);
+INSERT INTO Agency (A_code, A_name, A_address, A_managerName, City_id) VALUES ('A007', 'Rental Agency 07', 'Main street 07', 'Manager 07', 7);
+INSERT INTO Agency (A_code, A_name, A_address, A_managerName, City_id) VALUES ('A008', 'Rental Agency 08', 'Main street 08', 'Manager 08', 8);
+INSERT INTO Agency (A_code, A_name, A_address, A_managerName, City_id) VALUES ('A009', 'Rental Agency 09', 'Main street 09', 'Manager 09', 9);
+INSERT INTO Agency (A_code, A_name, A_address, A_managerName, City_id) VALUES ('A010', 'Rental Agency 10', 'Main street 10', 'Manager 10', 10);
+
+--AgencyPhone table : here we inserted phone numbers for each agency:
+INSERT INTO AgencyPhone (A_phoneId, A_number, A_code) VALUES (1, '+213555000001', 'A001');
+INSERT INTO AgencyPhone (A_phoneId, A_number, A_code) VALUES (2, '+213555000002', 'A002');
+INSERT INTO AgencyPhone (A_phoneId, A_number, A_code) VALUES (3, '+213555000003', 'A003');
+INSERT INTO AgencyPhone (A_phoneId, A_number, A_code) VALUES (4, '+213555000004', 'A004');
+INSERT INTO AgencyPhone (A_phoneId, A_number, A_code) VALUES (5, '+213555000005', 'A005');
+INSERT INTO AgencyPhone (A_phoneId, A_number, A_code) VALUES (6, '+213555000006', 'A006');
+INSERT INTO AgencyPhone (A_phoneId, A_number, A_code) VALUES (7, '+213555000007', 'A007');
+INSERT INTO AgencyPhone (A_phoneId, A_number, A_code) VALUES (8, '+213555000008', 'A008');
+INSERT INTO AgencyPhone (A_phoneId, A_number, A_code) VALUES (9, '+213555000009', 'A009');
+INSERT INTO AgencyPhone (A_phoneId, A_number, A_code) VALUES (10, '+213555000010', 'A010');
+
+--Vehicle table : here we inserted 20 vehicles with their id, brand, model, year, colour, mileage, daily rate and the agency code where they are located:
+INSERT INTO Vehicle (V_id, V_brand, V_model, V_year, V_colour, V_mileage, V_dailyRate, A_code) VALUES ('CR-0001', 'Renault', 'Model 01', 2019, 'White', 27000, 35, 'A001');
+INSERT INTO Vehicle (V_id, V_brand, V_model, V_year, V_colour, V_mileage, V_dailyRate, A_code) VALUES ('CR-0002', 'Toyota', 'Model 02', 2020, 'Black', 28000, 40, 'A002');
+INSERT INTO Vehicle (V_id, V_brand, V_model, V_year, V_colour, V_mileage, V_dailyRate, A_code) VALUES ('CR-0003', 'Peugeot', 'Model 03', 2021, 'Silver', 29000, 45, 'A003');
+INSERT INTO Vehicle (V_id, V_brand, V_model, V_year, V_colour, V_mileage, V_dailyRate, A_code) VALUES ('CR-0004', 'Hyundai', 'Model 04', 2022, 'Blue', 30000, 50, 'A004');
+INSERT INTO Vehicle (V_id, V_brand, V_model, V_year, V_colour, V_mileage, V_dailyRate, A_code) VALUES ('CR-0005', 'Fiat', 'Model 05', 2023, 'White', 31000, 55, 'A005');
+INSERT INTO Vehicle (V_id, V_brand, V_model, V_year, V_colour, V_mileage, V_dailyRate, A_code) VALUES ('CR-0006', 'Renault', 'Model 06', 2024, 'Black', 32000, 60, 'A006');
+INSERT INTO Vehicle (V_id, V_brand, V_model, V_year, V_colour, V_mileage, V_dailyRate, A_code) VALUES ('CR-0007', 'Toyota', 'Model 07', 2019, 'Silver', 33000, 65, 'A007');
+INSERT INTO Vehicle (V_id, V_brand, V_model, V_year, V_colour, V_mileage, V_dailyRate, A_code) VALUES ('CR-0008', 'Peugeot', 'Model 08', 2020, 'Blue', 34000, 70, 'A008');
+INSERT INTO Vehicle (V_id, V_brand, V_model, V_year, V_colour, V_mileage, V_dailyRate, A_code) VALUES ('CR-0009', 'Hyundai', 'Model 09', 2021, 'White', 35000, 75, 'A009');
+INSERT INTO Vehicle (V_id, V_brand, V_model, V_year, V_colour, V_mileage, V_dailyRate, A_code) VALUES ('CR-0010', 'Fiat', 'Model 10', 2022, 'Black', 36000, 80, 'A010');
+INSERT INTO Vehicle (V_id, V_brand, V_model, V_year, V_colour, V_mileage, V_dailyRate, A_code) VALUES ('CR-0011', 'Renault', 'Model 11', 2023, 'Silver', 37000, 85, 'A001');
+INSERT INTO Vehicle (V_id, V_brand, V_model, V_year, V_colour, V_mileage, V_dailyRate, A_code) VALUES ('CR-0012', 'Toyota', 'Model 12', 2024, 'Blue', 38000, 90, 'A002');
+INSERT INTO Vehicle (V_id, V_brand, V_model, V_year, V_colour, V_mileage, V_dailyRate, A_code) VALUES ('CR-0013', 'Peugeot', 'Model 13', 2019, 'White', 39000, 95, 'A003');
+INSERT INTO Vehicle (V_id, V_brand, V_model, V_year, V_colour, V_mileage, V_dailyRate, A_code) VALUES ('CR-0014', 'Hyundai', 'Model 14', 2020, 'Black', 40000, 100, 'A004');
+INSERT INTO Vehicle (V_id, V_brand, V_model, V_year, V_colour, V_mileage, V_dailyRate, A_code) VALUES ('CR-0015', 'Fiat', 'Model 15', 2021, 'Silver', 41000, 105, 'A005');
+INSERT INTO Vehicle (V_id, V_brand, V_model, V_year, V_colour, V_mileage, V_dailyRate, A_code) VALUES ('CR-0016', 'Renault', 'Model 16', 2022, 'Blue', 42000, 110, 'A006');
+INSERT INTO Vehicle (V_id, V_brand, V_model, V_year, V_colour, V_mileage, V_dailyRate, A_code) VALUES ('CR-0017', 'Toyota', 'Model 17', 2023, 'White', 43000, 115, 'A007');
+INSERT INTO Vehicle (V_id, V_brand, V_model, V_year, V_colour, V_mileage, V_dailyRate, A_code) VALUES ('CR-0018', 'Peugeot', 'Model 18', 2024, 'Black', 44000, 120, 'A008');
+INSERT INTO Vehicle (V_id, V_brand, V_model, V_year, V_colour, V_mileage, V_dailyRate, A_code) VALUES ('CR-0019', 'Hyundai', 'Model 19', 2019, 'Silver', 45000, 125, 'A009');
+INSERT INTO Vehicle (V_id, V_brand, V_model, V_year, V_colour, V_mileage, V_dailyRate, A_code) VALUES ('CR-0020', 'Fiat', 'Model 20', 2020, 'Blue', 46000, 130, 'A010');
+
+--Passenger_Car table : here we inserted 10 passenger cars with their id, number of seats, fuel type and gear box:
+INSERT INTO Passenger_Car (V_id, Seats, Fuel_Type, Gearbox) VALUES ('CR-0001', 5, 'PETROL', 'MANUAL');
+INSERT INTO Passenger_Car (V_id, Seats, Fuel_Type, Gearbox) VALUES ('CR-0002', 6, 'DIESEL', 'AUTOMATIC');
+INSERT INTO Passenger_Car (V_id, Seats, Fuel_Type, Gearbox) VALUES ('CR-0003', 4, 'HYBRID', 'MANUAL');
+INSERT INTO Passenger_Car (V_id, Seats, Fuel_Type, Gearbox) VALUES ('CR-0004', 5, 'ELECTRIC', 'AUTOMATIC');
+INSERT INTO Passenger_Car (V_id, Seats, Fuel_Type, Gearbox) VALUES ('CR-0005', 6, 'PETROL', 'MANUAL');
+INSERT INTO Passenger_Car (V_id, Seats, Fuel_Type, Gearbox) VALUES ('CR-0006', 4, 'DIESEL', 'AUTOMATIC');
+INSERT INTO Passenger_Car (V_id, Seats, Fuel_Type, Gearbox) VALUES ('CR-0007', 5, 'HYBRID', 'MANUAL');
+INSERT INTO Passenger_Car (V_id, Seats, Fuel_Type, Gearbox) VALUES ('CR-0008', 6, 'ELECTRIC', 'AUTOMATIC');
+INSERT INTO Passenger_Car (V_id, Seats, Fuel_Type, Gearbox) VALUES ('CR-0009', 4, 'PETROL', 'MANUAL');
+INSERT INTO Passenger_Car (V_id, Seats, Fuel_Type, Gearbox) VALUES ('CR-0010', 5, 'DIESEL', 'AUTOMATIC');
+
+--Utility_Vehicles table : here we inserted 10 utility vehicles with their id, payload and loading volume:
+INSERT INTO Utility_Vehicles (V_id, Payload, Loading_Vol) VALUES ('CR-0011', 1900, 10.5);
+INSERT INTO Utility_Vehicles (V_id, Payload, Loading_Vol) VALUES ('CR-0012', 2000, 11);
+INSERT INTO Utility_Vehicles (V_id, Payload, Loading_Vol) VALUES ('CR-0013', 2100, 11.5);
+INSERT INTO Utility_Vehicles (V_id, Payload, Loading_Vol) VALUES ('CR-0014', 2200, 12);
+INSERT INTO Utility_Vehicles (V_id, Payload, Loading_Vol) VALUES ('CR-0015', 2300, 12.5);
+INSERT INTO Utility_Vehicles (V_id, Payload, Loading_Vol) VALUES ('CR-0016', 2400, 13);
+INSERT INTO Utility_Vehicles (V_id, Payload, Loading_Vol) VALUES ('CR-0017', 2500, 13.5);
+INSERT INTO Utility_Vehicles (V_id, Payload, Loading_Vol) VALUES ('CR-0018', 2600, 14);
+INSERT INTO Utility_Vehicles (V_id, Payload, Loading_Vol) VALUES ('CR-0019', 2700, 14.5);
+INSERT INTO Utility_Vehicles (V_id, Payload, Loading_Vol) VALUES ('CR-0020', 2800, 15);
+
+--Client table : here we inserted 20 clients with their id, address and email:
+INSERT INTO Client (C_id, C_address, C_Email) VALUES (1, 'Client address 01', 'client01@example.com');
+INSERT INTO Client (C_id, C_address, C_Email) VALUES (2, 'Client address 02', 'client02@example.com');
+INSERT INTO Client (C_id, C_address, C_Email) VALUES (3, 'Client address 03', 'client03@example.com');
+INSERT INTO Client (C_id, C_address, C_Email) VALUES (4, 'Client address 04', 'client04@example.com');
+INSERT INTO Client (C_id, C_address, C_Email) VALUES (5, 'Client address 05', 'client05@example.com');
+INSERT INTO Client (C_id, C_address, C_Email) VALUES (6, 'Client address 06', 'client06@example.com');
+INSERT INTO Client (C_id, C_address, C_Email) VALUES (7, 'Client address 07', 'client07@example.com');
+INSERT INTO Client (C_id, C_address, C_Email) VALUES (8, 'Client address 08', 'client08@example.com');
+INSERT INTO Client (C_id, C_address, C_Email) VALUES (9, 'Client address 09', 'client09@example.com');
+INSERT INTO Client (C_id, C_address, C_Email) VALUES (10, 'Client address 10', 'client10@example.com');
+INSERT INTO Client (C_id, C_address, C_Email) VALUES (11, 'Client address 11', 'client11@example.com');
+INSERT INTO Client (C_id, C_address, C_Email) VALUES (12, 'Client address 12', 'client12@example.com');
+INSERT INTO Client (C_id, C_address, C_Email) VALUES (13, 'Client address 13', 'client13@example.com');
+INSERT INTO Client (C_id, C_address, C_Email) VALUES (14, 'Client address 14', 'client14@example.com');
+INSERT INTO Client (C_id, C_address, C_Email) VALUES (15, 'Client address 15', 'client15@example.com');
+INSERT INTO Client (C_id, C_address, C_Email) VALUES (16, 'Client address 16', 'client16@example.com');
+INSERT INTO Client (C_id, C_address, C_Email) VALUES (17, 'Client address 17', 'client17@example.com');
+INSERT INTO Client (C_id, C_address, C_Email) VALUES (18, 'Client address 18', 'client18@example.com');
+INSERT INTO Client (C_id, C_address, C_Email) VALUES (19, 'Client address 19', 'client19@example.com');
+INSERT INTO Client (C_id, C_address, C_Email) VALUES (20, 'Client address 20', 'client20@example.com');
+
+--Individual table : here we inserted 10 individuals with their id, last name, first name, birth date, licence number and licence date:
+INSERT INTO Individual (C_id, Last_Name, First_Name, Birth_Date, Licence_Nb, Licence_Date) VALUES (1, 'Family01', 'Person01', DATE '1986-01-01', 'LIC-000001', DATE '2011-01-01');
+INSERT INTO Individual (C_id, Last_Name, First_Name, Birth_Date, Licence_Nb, Licence_Date) VALUES (2, 'Family02', 'Person02', DATE '1987-01-01', 'LIC-000002', DATE '2012-01-01');
+INSERT INTO Individual (C_id, Last_Name, First_Name, Birth_Date, Licence_Nb, Licence_Date) VALUES (3, 'Family03', 'Person03', DATE '1988-01-01', 'LIC-000003', DATE '2012-12-31');
+INSERT INTO Individual (C_id, Last_Name, First_Name, Birth_Date, Licence_Nb, Licence_Date) VALUES (4, 'Family04', 'Person04', DATE '1988-12-31', 'LIC-000004', DATE '2013-12-31');
+INSERT INTO Individual (C_id, Last_Name, First_Name, Birth_Date, Licence_Nb, Licence_Date) VALUES (5, 'Family05', 'Person05', DATE '1989-12-31', 'LIC-000005', DATE '2014-12-31');
+INSERT INTO Individual (C_id, Last_Name, First_Name, Birth_Date, Licence_Nb, Licence_Date) VALUES (6, 'Family06', 'Person06', DATE '1990-12-31', 'LIC-000006', DATE '2015-12-31');
+INSERT INTO Individual (C_id, Last_Name, First_Name, Birth_Date, Licence_Nb, Licence_Date) VALUES (7, 'Family07', 'Person07', DATE '1991-12-31', 'LIC-000007', DATE '2016-12-30');
+INSERT INTO Individual (C_id, Last_Name, First_Name, Birth_Date, Licence_Nb, Licence_Date) VALUES (8, 'Family08', 'Person08', DATE '1992-12-30', 'LIC-000008', DATE '2017-12-30');
+INSERT INTO Individual (C_id, Last_Name, First_Name, Birth_Date, Licence_Nb, Licence_Date) VALUES (9, 'Family09', 'Person09', DATE '1993-12-30', 'LIC-000009', DATE '2018-12-30');
+INSERT INTO Individual (C_id, Last_Name, First_Name, Birth_Date, Licence_Nb, Licence_Date) VALUES (10, 'Family10', 'Person10', DATE '1994-12-30', 'LIC-000010', DATE '2019-12-30');
+
+--Company table : here we inserted 10 companies with their id, name, tax number and contact person:
+INSERT INTO Company (C_id, Company_Name, Tax_Nb, Contact_Person) VALUES (11, 'Company 11', 'TAX-000011', 'Contact 11');
+INSERT INTO Company (C_id, Company_Name, Tax_Nb, Contact_Person) VALUES (12, 'Company 12', 'TAX-000012', 'Contact 12');
+INSERT INTO Company (C_id, Company_Name, Tax_Nb, Contact_Person) VALUES (13, 'Company 13', 'TAX-000013', 'Contact 13');
+INSERT INTO Company (C_id, Company_Name, Tax_Nb, Contact_Person) VALUES (14, 'Company 14', 'TAX-000014', 'Contact 14');
+INSERT INTO Company (C_id, Company_Name, Tax_Nb, Contact_Person) VALUES (15, 'Company 15', 'TAX-000015', 'Contact 15');
+INSERT INTO Company (C_id, Company_Name, Tax_Nb, Contact_Person) VALUES (16, 'Company 16', 'TAX-000016', 'Contact 16');
+INSERT INTO Company (C_id, Company_Name, Tax_Nb, Contact_Person) VALUES (17, 'Company 17', 'TAX-000017', 'Contact 17');
+INSERT INTO Company (C_id, Company_Name, Tax_Nb, Contact_Person) VALUES (18, 'Company 18', 'TAX-000018', 'Contact 18');
+INSERT INTO Company (C_id, Company_Name, Tax_Nb, Contact_Person) VALUES (19, 'Company 19', 'TAX-000019', 'Contact 19');
+INSERT INTO Company (C_id, Company_Name, Tax_Nb, Contact_Person) VALUES (20, 'Company 20', 'TAX-000020', 'Contact 20');
+
+--ClientPhone table : here we inserted 20 phone numbers for the clients:
+INSERT INTO ClientPhone (C_phoneId, C_number, C_id) VALUES (1, '+213661000001', 1);
+INSERT INTO ClientPhone (C_phoneId, C_number, C_id) VALUES (2, '+213661000002', 2);
+INSERT INTO ClientPhone (C_phoneId, C_number, C_id) VALUES (3, '+213661000003', 3);
+INSERT INTO ClientPhone (C_phoneId, C_number, C_id) VALUES (4, '+213661000004', 4);
+INSERT INTO ClientPhone (C_phoneId, C_number, C_id) VALUES (5, '+213661000005', 5);
+INSERT INTO ClientPhone (C_phoneId, C_number, C_id) VALUES (6, '+213661000006', 6);
+INSERT INTO ClientPhone (C_phoneId, C_number, C_id) VALUES (7, '+213661000007', 7);
+INSERT INTO ClientPhone (C_phoneId, C_number, C_id) VALUES (8, '+213661000008', 8);
+INSERT INTO ClientPhone (C_phoneId, C_number, C_id) VALUES (9, '+213661000009', 9);
+INSERT INTO ClientPhone (C_phoneId, C_number, C_id) VALUES (10, '+213661000010', 10);
+INSERT INTO ClientPhone (C_phoneId, C_number, C_id) VALUES (11, '+213661000011', 11);
+INSERT INTO ClientPhone (C_phoneId, C_number, C_id) VALUES (12, '+213661000012', 12);
+INSERT INTO ClientPhone (C_phoneId, C_number, C_id) VALUES (13, '+213661000013', 13);
+INSERT INTO ClientPhone (C_phoneId, C_number, C_id) VALUES (14, '+213661000014', 14);
+INSERT INTO ClientPhone (C_phoneId, C_number, C_id) VALUES (15, '+213661000015', 15);
+INSERT INTO ClientPhone (C_phoneId, C_number, C_id) VALUES (16, '+213661000016', 16);
+INSERT INTO ClientPhone (C_phoneId, C_number, C_id) VALUES (17, '+213661000017', 17);
+INSERT INTO ClientPhone (C_phoneId, C_number, C_id) VALUES (18, '+213661000018', 18);
+INSERT INTO ClientPhone (C_phoneId, C_number, C_id) VALUES (19, '+213661000019', 19);
+INSERT INTO ClientPhone (C_phoneId, C_number, C_id) VALUES (20, '+213661000020', 20);
+
+--Rental table : here we inserted 30 rentals with their id, start date, planned end date, return date, mileage at departure, mileage at return, amount, client id, vehicle id, pickup agency code and return agency code:
+INSERT INTO Rental (R_id, Start_date, Planned_end_date, Return_date, Mileage_dep, Mileage_ret, Amount, C_id, V_id, Pickup_A_code, Return_A_code) VALUES (1, DATE '2026-01-02', DATE '2026-01-05', DATE '2026-01-06', 21000, 21101, 192.5, 3, 'CR-0001', 'A001', 'A002');
+INSERT INTO Rental (R_id, Start_date, Planned_end_date, Return_date, Mileage_dep, Mileage_ret, Amount, C_id, V_id, Pickup_A_code, Return_A_code) VALUES (2, DATE '2026-01-03', DATE '2026-01-06', DATE '2026-01-08', 22000, 22102, 280, 6, 'CR-0002', 'A002', 'A003');
+INSERT INTO Rental (R_id, Start_date, Planned_end_date, Return_date, Mileage_dep, Mileage_ret, Amount, C_id, V_id, Pickup_A_code, Return_A_code) VALUES (3, DATE '2026-01-04', DATE '2026-01-07', DATE '2026-01-07', 23000, 23103, 180, 9, 'CR-0003', 'A003', 'A004');
+INSERT INTO Rental (R_id, Start_date, Planned_end_date, Return_date, Mileage_dep, Mileage_ret, Amount, C_id, V_id, Pickup_A_code, Return_A_code) VALUES (4, DATE '2026-01-05', DATE '2026-01-08', DATE '2026-01-09', 24000, 24104, 275, 12, 'CR-0004', 'A004', 'A005');
+INSERT INTO Rental (R_id, Start_date, Planned_end_date, Return_date, Mileage_dep, Mileage_ret, Amount, C_id, V_id, Pickup_A_code, Return_A_code) VALUES (5, DATE '2026-01-06', DATE '2026-01-09', DATE '2026-01-11', 25000, 25105, 385, 15, 'CR-0005', 'A005', 'A006');
+INSERT INTO Rental (R_id, Start_date, Planned_end_date, Return_date, Mileage_dep, Mileage_ret, Amount, C_id, V_id, Pickup_A_code, Return_A_code) VALUES (6, DATE '2026-01-07', DATE '2026-01-10', DATE '2026-01-10', 26000, 26106, 240, 18, 'CR-0006', 'A006', 'A007');
+INSERT INTO Rental (R_id, Start_date, Planned_end_date, Return_date, Mileage_dep, Mileage_ret, Amount, C_id, V_id, Pickup_A_code, Return_A_code) VALUES (7, DATE '2026-01-08', DATE '2026-01-11', DATE '2026-01-12', 27000, 27107, 357.5, 1, 'CR-0007', 'A007', 'A008');
+INSERT INTO Rental (R_id, Start_date, Planned_end_date, Return_date, Mileage_dep, Mileage_ret, Amount, C_id, V_id, Pickup_A_code, Return_A_code) VALUES (8, DATE '2026-01-09', DATE '2026-01-12', DATE '2026-01-14', 28000, 28108, 490, 4, 'CR-0008', 'A008', 'A009');
+INSERT INTO Rental (R_id, Start_date, Planned_end_date, Return_date, Mileage_dep, Mileage_ret, Amount, C_id, V_id, Pickup_A_code, Return_A_code) VALUES (9, DATE '2026-01-10', DATE '2026-01-13', DATE '2026-01-13', 29000, 29109, 300, 7, 'CR-0009', 'A009', 'A010');
+INSERT INTO Rental (R_id, Start_date, Planned_end_date, Return_date, Mileage_dep, Mileage_ret, Amount, C_id, V_id, Pickup_A_code, Return_A_code) VALUES (10, DATE '2026-01-11', DATE '2026-01-14', DATE '2026-01-15', 30000, 30110, 440, 10, 'CR-0010', 'A010', 'A001');
+INSERT INTO Rental (R_id, Start_date, Planned_end_date, Return_date, Mileage_dep, Mileage_ret, Amount, C_id, V_id, Pickup_A_code, Return_A_code) VALUES (11, DATE '2026-03-12', DATE '2026-03-15', DATE '2026-03-17', 31150, 31261, 595, 13, 'CR-0011', 'A001', 'A002');
+INSERT INTO Rental (R_id, Start_date, Planned_end_date, Return_date, Mileage_dep, Mileage_ret, Amount, C_id, V_id, Pickup_A_code, Return_A_code) VALUES (12, DATE '2026-03-13', DATE '2026-03-16', DATE '2026-03-16', 32150, 32262, 360, 16, 'CR-0012', 'A002', 'A003');
+INSERT INTO Rental (R_id, Start_date, Planned_end_date, Return_date, Mileage_dep, Mileage_ret, Amount, C_id, V_id, Pickup_A_code, Return_A_code) VALUES (13, DATE '2026-03-14', DATE '2026-03-17', DATE '2026-03-18', 33150, 33263, 522.5, 19, 'CR-0013', 'A003', 'A004');
+INSERT INTO Rental (R_id, Start_date, Planned_end_date, Return_date, Mileage_dep, Mileage_ret, Amount, C_id, V_id, Pickup_A_code, Return_A_code) VALUES (14, DATE '2026-03-15', DATE '2026-03-18', DATE '2026-03-20', 34150, 34264, 700, 2, 'CR-0014', 'A004', 'A005');
+INSERT INTO Rental (R_id, Start_date, Planned_end_date, Return_date, Mileage_dep, Mileage_ret, Amount, C_id, V_id, Pickup_A_code, Return_A_code) VALUES (15, DATE '2026-03-16', DATE '2026-03-19', DATE '2026-03-19', 35150, 35265, 420, 5, 'CR-0015', 'A005', 'A006');
+INSERT INTO Rental (R_id, Start_date, Planned_end_date, Return_date, Mileage_dep, Mileage_ret, Amount, C_id, V_id, Pickup_A_code, Return_A_code) VALUES (16, DATE '2026-03-17', DATE '2026-03-20', DATE '2026-03-21', 36150, 36266, 605, 8, 'CR-0016', 'A006', 'A007');
+INSERT INTO Rental (R_id, Start_date, Planned_end_date, Return_date, Mileage_dep, Mileage_ret, Amount, C_id, V_id, Pickup_A_code, Return_A_code) VALUES (17, DATE '2026-03-18', DATE '2026-03-21', DATE '2026-03-23', 37150, 37267, 805, 11, 'CR-0017', 'A007', 'A008');
+INSERT INTO Rental (R_id, Start_date, Planned_end_date, Return_date, Mileage_dep, Mileage_ret, Amount, C_id, V_id, Pickup_A_code, Return_A_code) VALUES (18, DATE '2026-03-19', DATE '2026-03-22', DATE '2026-03-22', 38150, 38268, 480, 14, 'CR-0018', 'A008', 'A009');
+INSERT INTO Rental (R_id, Start_date, Planned_end_date, Return_date, Mileage_dep, Mileage_ret, Amount, C_id, V_id, Pickup_A_code, Return_A_code) VALUES (19, DATE '2026-03-20', DATE '2026-03-23', DATE '2026-03-24', 39150, 39269, 687.5, 17, 'CR-0019', 'A009', 'A010');
+INSERT INTO Rental (R_id, Start_date, Planned_end_date, Return_date, Mileage_dep, Mileage_ret, Amount, C_id, V_id, Pickup_A_code, Return_A_code) VALUES (20, DATE '2026-03-21', DATE '2026-03-24', DATE '2026-03-26', 40150, 40270, 910, 20, 'CR-0020', 'A010', 'A001');
+INSERT INTO Rental (R_id, Start_date, Planned_end_date, Return_date, Mileage_dep, Mileage_ret, Amount, C_id, V_id, Pickup_A_code, Return_A_code) VALUES (21, DATE '2027-01-02', DATE '2027-01-05', NULL, 21300, NULL, 140, 3, 'CR-0001', 'A001', 'A002');
+INSERT INTO Rental (R_id, Start_date, Planned_end_date, Return_date, Mileage_dep, Mileage_ret, Amount, C_id, V_id, Pickup_A_code, Return_A_code) VALUES (22, DATE '2027-01-03', DATE '2027-01-06', NULL, 22300, NULL, 160, 6, 'CR-0002', 'A002', 'A003');
+INSERT INTO Rental (R_id, Start_date, Planned_end_date, Return_date, Mileage_dep, Mileage_ret, Amount, C_id, V_id, Pickup_A_code, Return_A_code) VALUES (23, DATE '2027-01-04', DATE '2027-01-07', NULL, 23300, NULL, 180, 9, 'CR-0003', 'A003', 'A004');
+INSERT INTO Rental (R_id, Start_date, Planned_end_date, Return_date, Mileage_dep, Mileage_ret, Amount, C_id, V_id, Pickup_A_code, Return_A_code) VALUES (24, DATE '2027-01-05', DATE '2027-01-08', NULL, 24300, NULL, 200, 12, 'CR-0004', 'A004', 'A005');
+INSERT INTO Rental (R_id, Start_date, Planned_end_date, Return_date, Mileage_dep, Mileage_ret, Amount, C_id, V_id, Pickup_A_code, Return_A_code) VALUES (25, DATE '2027-01-06', DATE '2027-01-09', NULL, 25300, NULL, 220, 15, 'CR-0005', 'A005', 'A006');
+INSERT INTO Rental (R_id, Start_date, Planned_end_date, Return_date, Mileage_dep, Mileage_ret, Amount, C_id, V_id, Pickup_A_code, Return_A_code) VALUES (26, DATE '2027-01-07', DATE '2027-01-10', NULL, 26300, NULL, 240, 18, 'CR-0006', 'A006', 'A007');
+INSERT INTO Rental (R_id, Start_date, Planned_end_date, Return_date, Mileage_dep, Mileage_ret, Amount, C_id, V_id, Pickup_A_code, Return_A_code) VALUES (27, DATE '2027-01-08', DATE '2027-01-11', NULL, 27300, NULL, 260, 1, 'CR-0007', 'A007', 'A008');
+INSERT INTO Rental (R_id, Start_date, Planned_end_date, Return_date, Mileage_dep, Mileage_ret, Amount, C_id, V_id, Pickup_A_code, Return_A_code) VALUES (28, DATE '2027-01-09', DATE '2027-01-12', NULL, 28300, NULL, 280, 4, 'CR-0008', 'A008', 'A009');
+INSERT INTO Rental (R_id, Start_date, Planned_end_date, Return_date, Mileage_dep, Mileage_ret, Amount, C_id, V_id, Pickup_A_code, Return_A_code) VALUES (29, DATE '2027-01-10', DATE '2027-01-13', NULL, 29300, NULL, 300, 7, 'CR-0009', 'A009', 'A010');
+INSERT INTO Rental (R_id, Start_date, Planned_end_date, Return_date, Mileage_dep, Mileage_ret, Amount, C_id, V_id, Pickup_A_code, Return_A_code) VALUES (30, DATE '2027-01-11', DATE '2027-01-14', NULL, 30300, NULL, 320, 10, 'CR-0010', 'A010', 'A001');
+
+---Payment table : here we inserted 40 payments with their id, date, amount, payment mode and rental id:
+INSERT INTO Payment (P_id, P_Date, Amount, P_mode, R_id) VALUES (1, DATE '2026-01-03', 96.25, 'CASH', 1);
+INSERT INTO Payment (P_id, P_Date, Amount, P_mode, R_id) VALUES (3, DATE '2026-01-04', 140, 'CARD', 2);
+INSERT INTO Payment (P_id, P_Date, Amount, P_mode, R_id) VALUES (4, DATE '2026-01-08', 140, 'CARD', 2);
+INSERT INTO Payment (P_id, P_Date, Amount, P_mode, R_id) VALUES (5, DATE '2026-01-05', 90, 'TRANSFER', 3);
+INSERT INTO Payment (P_id, P_Date, Amount, P_mode, R_id) VALUES (7, DATE '2026-01-06', 137.5, 'CASH', 4);
+INSERT INTO Payment (P_id, P_Date, Amount, P_mode, R_id) VALUES (8, DATE '2026-01-09', 137.5, 'CARD', 4);
+INSERT INTO Payment (P_id, P_Date, Amount, P_mode, R_id) VALUES (9, DATE '2026-01-07', 192.5, 'CARD', 5);
+INSERT INTO Payment (P_id, P_Date, Amount, P_mode, R_id) VALUES (11, DATE '2026-01-08', 120, 'TRANSFER', 6);
+INSERT INTO Payment (P_id, P_Date, Amount, P_mode, R_id) VALUES (12, DATE '2026-01-10', 120, 'CARD', 6);
+INSERT INTO Payment (P_id, P_Date, Amount, P_mode, R_id) VALUES (13, DATE '2026-01-09', 178.75, 'CASH', 7);
+INSERT INTO Payment (P_id, P_Date, Amount, P_mode, R_id) VALUES (15, DATE '2026-01-10', 245, 'CARD', 8);
+INSERT INTO Payment (P_id, P_Date, Amount, P_mode, R_id) VALUES (16, DATE '2026-01-14', 245, 'CARD', 8);
+INSERT INTO Payment (P_id, P_Date, Amount, P_mode, R_id) VALUES (17, DATE '2026-01-11', 150, 'TRANSFER', 9);
+INSERT INTO Payment (P_id, P_Date, Amount, P_mode, R_id) VALUES (19, DATE '2026-01-12', 220, 'CASH', 10);
+INSERT INTO Payment (P_id, P_Date, Amount, P_mode, R_id) VALUES (20, DATE '2026-01-15', 220, 'CARD', 10);
+INSERT INTO Payment (P_id, P_Date, Amount, P_mode, R_id) VALUES (21, DATE '2026-03-13', 297.5, 'CARD', 11);
+INSERT INTO Payment (P_id, P_Date, Amount, P_mode, R_id) VALUES (23, DATE '2026-03-14', 180, 'TRANSFER', 12);
+INSERT INTO Payment (P_id, P_Date, Amount, P_mode, R_id) VALUES (24, DATE '2026-03-16', 180, 'CARD', 12);
+INSERT INTO Payment (P_id, P_Date, Amount, P_mode, R_id) VALUES (25, DATE '2026-03-15', 261.25, 'CASH', 13);
+INSERT INTO Payment (P_id, P_Date, Amount, P_mode, R_id) VALUES (27, DATE '2026-03-16', 350, 'CARD', 14);
+INSERT INTO Payment (P_id, P_Date, Amount, P_mode, R_id) VALUES (28, DATE '2026-03-20', 350, 'CARD', 14);
+INSERT INTO Payment (P_id, P_Date, Amount, P_mode, R_id) VALUES (29, DATE '2026-03-17', 210, 'TRANSFER', 15);
+INSERT INTO Payment (P_id, P_Date, Amount, P_mode, R_id) VALUES (31, DATE '2026-03-18', 302.5, 'CASH', 16);
+INSERT INTO Payment (P_id, P_Date, Amount, P_mode, R_id) VALUES (32, DATE '2026-03-21', 302.5, 'CARD', 16);
+INSERT INTO Payment (P_id, P_Date, Amount, P_mode, R_id) VALUES (33, DATE '2026-03-19', 402.5, 'CARD', 17);
+INSERT INTO Payment (P_id, P_Date, Amount, P_mode, R_id) VALUES (35, DATE '2026-03-20', 240, 'TRANSFER', 18);
+INSERT INTO Payment (P_id, P_Date, Amount, P_mode, R_id) VALUES (36, DATE '2026-03-22', 240, 'CARD', 18);
+INSERT INTO Payment (P_id, P_Date, Amount, P_mode, R_id) VALUES (37, DATE '2026-03-21', 343.75, 'CASH', 19);
+INSERT INTO Payment (P_id, P_Date, Amount, P_mode, R_id) VALUES (39, DATE '2026-03-22', 455, 'CARD', 20);
+INSERT INTO Payment (P_id, P_Date, Amount, P_mode, R_id) VALUES (40, DATE '2026-03-26', 455, 'CARD', 20);
+INSERT INTO Payment (P_id, P_Date, Amount, P_mode, R_id) VALUES (41, DATE '2027-01-03', 70, 'TRANSFER', 21);
+INSERT INTO Payment (P_id, P_Date, Amount, P_mode, R_id) VALUES (43, DATE '2027-01-04', 80, 'CASH', 22);
+INSERT INTO Payment (P_id, P_Date, Amount, P_mode, R_id) VALUES (45, DATE '2027-01-05', 90, 'CARD', 23);
+INSERT INTO Payment (P_id, P_Date, Amount, P_mode, R_id) VALUES (47, DATE '2027-01-06', 100, 'TRANSFER', 24);
+INSERT INTO Payment (P_id, P_Date, Amount, P_mode, R_id) VALUES (49, DATE '2027-01-07', 110, 'CASH', 25);
+INSERT INTO Payment (P_id, P_Date, Amount, P_mode, R_id) VALUES (51, DATE '2027-01-08', 120, 'CARD', 26);
+INSERT INTO Payment (P_id, P_Date, Amount, P_mode, R_id) VALUES (53, DATE '2027-01-09', 130, 'TRANSFER', 27);
+INSERT INTO Payment (P_id, P_Date, Amount, P_mode, R_id) VALUES (55, DATE '2027-01-10', 140, 'CASH', 28);
+INSERT INTO Payment (P_id, P_Date, Amount, P_mode, R_id) VALUES (57, DATE '2027-01-11', 150, 'CARD', 29);
+INSERT INTO Payment (P_id, P_Date, Amount, P_mode, R_id) VALUES (59, DATE '2027-01-12', 160, 'TRANSFER', 30);
+
+---Maintenance table : here we inserted 10 maintenance records with their id, start date, type, description, cost, end date and vehicle id:
+INSERT INTO Maintenance (M_id, M_startdate, M_type, M_desc, M_cost, M_enddate, V_id) VALUES (1, DATE '2026-06-03', 'Repair', 'Routine service record 01', 75, DATE '2026-06-04', 'CR-0001');
+INSERT INTO Maintenance (M_id, M_startdate, M_type, M_desc, M_cost, M_enddate, V_id) VALUES (2, DATE '2026-06-05', 'Inspection', 'Routine service record 02', 100, DATE '2026-06-06', 'CR-0002');
+INSERT INTO Maintenance (M_id, M_startdate, M_type, M_desc, M_cost, M_enddate, V_id) VALUES (3, DATE '2026-06-07', 'Repair', 'Routine service record 03', 125, DATE '2026-06-08', 'CR-0003');
+INSERT INTO Maintenance (M_id, M_startdate, M_type, M_desc, M_cost, M_enddate, V_id) VALUES (4, DATE '2026-06-09', 'Inspection', 'Routine service record 04', 150, DATE '2026-06-10', 'CR-0004');
+INSERT INTO Maintenance (M_id, M_startdate, M_type, M_desc, M_cost, M_enddate, V_id) VALUES (5, DATE '2026-06-11', 'Repair', 'Routine service record 05', 175, DATE '2026-06-12', 'CR-0005');
+INSERT INTO Maintenance (M_id, M_startdate, M_type, M_desc, M_cost, M_enddate, V_id) VALUES (6, DATE '2026-06-13', 'Inspection', 'Routine service record 06', 200, DATE '2026-06-14', 'CR-0006');
+INSERT INTO Maintenance (M_id, M_startdate, M_type, M_desc, M_cost, M_enddate, V_id) VALUES (7, DATE '2026-06-15', 'Repair', 'Routine service record 07', 225, DATE '2026-06-16', 'CR-0007');
+INSERT INTO Maintenance (M_id, M_startdate, M_type, M_desc, M_cost, M_enddate, V_id) VALUES (8, DATE '2026-06-17', 'Inspection', 'Routine service record 08', 250, DATE '2026-06-18', 'CR-0008');
+INSERT INTO Maintenance (M_id, M_startdate, M_type, M_desc, M_cost, M_enddate, V_id) VALUES (9, DATE '2026-06-19', 'Repair', 'Routine service record 09', 275, DATE '2026-06-20', 'CR-0009');
+INSERT INTO Maintenance (M_id, M_startdate, M_type, M_desc, M_cost, M_enddate, V_id) VALUES (10, DATE '2026-06-21', 'Inspection', 'Routine service record 10', 300, DATE '2026-06-22', 'CR-0010');
+
+COMMIT;
