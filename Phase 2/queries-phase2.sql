@@ -1,3 +1,4 @@
+-- 6-queries
 -- 1- Navigation through a reference (REF) 
 --here we search infromations about the picked vehicules from Rental agency 01
 SELECT r.R_id,
