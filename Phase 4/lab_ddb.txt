@@ -1,0 +1,347 @@
+SQL> 
+SQL> SET ECHO ON
+SQL> 
+SQL> Show USER;
+USER is "CNE"
+SQL> 
+SQL> SELECT USER, SYSTIMESTAMP FROM DUAL;
+
+USER                                                                                                                             SYSTIMESTAMP                          
+-------------------------------------------------------------------------------------------------------------------------------- --------------------------------------
+CNE                                                                                                                              09-DEC-26 03.22.43.279000000 AM +01:00
+
+SQL> 
+SQL> -- X = 08
+SQL> -- NAME = Abdelmouneim
+SQL> -- CITY = Constantine
+SQL> 
+SQL> SELECT * FROM fact@oran;
+
+ID_F FNAME                          CITYF                         
+---- ------------------------------ ------------------------------
+F3   Bahia Mill                     Oran                          
+
+SQL>                 -- F3 Bahia Mill
+SQL> SELECT COUNT(*) FROM deliv@oran;
+
+  COUNT(*)
+----------
+         4
+
+SQL>         -- 4
+SQL> 
+SQL> --Part B :
+SQL> 
+SQL> --b1-Creating two views :
+SQL> 
+SQL> --all_fact :
+SQL> 
+SQL> CREATE VIEW all_fact AS 
+  2  SELECT * FROM fact
+  3  UNION ALL
+  4  SELECT * FROM fact@oran;
+
+Error starting at line : 22 in command -
+CREATE VIEW all_fact AS 
+SELECT * FROM fact
+UNION ALL
+SELECT * FROM fact@oran
+Error report -
+ORA-00955: name is already used by an existing object
+
+https://docs.oracle.com/error-help/db/ora-00955/00955. 00000 -  "name is already used by an existing object"
+*Cause:    An attempt was made to create a database object (such
+           as a table, view, cluster, index, or synonym) that already
+           existed. A user's database objects must have distinct names.
+*Action:   Enter a unique name for the database object or modify
+           or drop the existing object so it can be reused.
+SQL> 
+SQL> --all_delliv :
+SQL> CREATE VIEW all_deliv AS
+  2  SELECT * FROM deliv
+  3  UNION ALL
+  4  SELECT * FROM deliv@oran;
+
+Error starting at line : 28 in command -
+CREATE VIEW all_deliv AS
+SELECT * FROM deliv
+UNION ALL
+SELECT * FROM deliv@oran
+Error report -
+ORA-00955: name is already used by an existing object
+
+https://docs.oracle.com/error-help/db/ora-00955/00955. 00000 -  "name is already used by an existing object"
+*Cause:    An attempt was made to create a database object (such
+           as a table, view, cluster, index, or synonym) that already
+           existed. A user's database objects must have distinct names.
+*Action:   Enter a unique name for the database object or modify
+           or drop the existing object so it can be reused.
+SQL> 
+SQL> SELECT * FROM all_fact;
+
+ID_F FNAME                          CITYF                         
+---- ------------------------------ ------------------------------
+F1   Cirta Works                    Constantine                   
+F3   Bahia Mill                     Oran                          
+
+SQL> SELECT * FROM all_deliv;
+
+ID_P ID_F ID_S DELIV_DAT        QTY
+---- ---- ---- --------- ----------
+P1   F1   S1   15-JAN-26        300
+P2   F1   S1   10-FEB-26        200
+P4   F1   S1   20-MAR-26        200
+P2   F1   S4   18-MAY-26        200
+P5   F3   S1   12-APR-26        100
+P2   F3   S3   03-MAY-26        200
+P1   F3   S3   02-JUL-26        150
+P4   F3   S4   07-JUN-26        300
+
+8 rows selected. 
+
+SQL> 
+SQL> --b2-the total quantity delivered to each factory :
+SQL> SELECT id_f, SUM(qty) AS quantity
+  2  FROM all_deliv
+  3  GROUP BY id_f;
+
+ID_F   QUANTITY
+---- ----------
+F1          900
+F3          750
+
+SQL> 
+SQL> --b3-the product and the quantity of the deliveries 
+SQL>  --of supplier S3 to the factories located in Oran :
+SQL> SELECT p.pname, d.qty
+  2  from all_deliv d
+  3  JOIN all_fact f ON d.id_f = f.id_f
+  4  JOIN prod p ON d.id_p = p.id_p
+  5  WHERE d.id_s = 'S3' AND f.cityf = 'Oran';
+
+PNAME                                 QTY
+------------------------------ ----------
+Nut                                   200
+Bolt                                  150
+
+SQL> 
+SQL> --b4-the suppliers that delivered both to Constantine and to Oran
+SQL> SELECT s.id_s ,s.sname
+  2  FROM sup s
+  3  JOIN all_deliv d ON s.id_s = d.id_s
+  4  JOIN all_fact f ON d.id_f = f.id_f
+  5  GROUP BY s.id_s, s.sname
+  6  HAVING COUNT(DISTINCT f.cityf) = 2;
+
+ID_S SNAME                         
+---- ------------------------------
+S1   Atlas                         
+S4   Sahara                        
+
+SQL> 
+SQL> 
+SQL> --Part C :
+SQL> 
+SQL> --c1-Transfer 8 units from Constantine to Oran
+SQL> 
+SQL> UPDATE deliv
+  2  SET qty = qty - 8
+  3  where id_s = 'S1' AND id_p = 'P1' AND id_f = 'F1';
+
+1 row updated.
+
+SQL> 
+SQL> UPDATE deliv@oran
+  2  SET qty = qty + 8
+  3  WHERE id_s = 'S3' AND id_p = 'P1' AND id_f = 'F3';
+
+1 row updated.
+
+SQL> 
+SQL> COMMIT;
+
+Commit complete.
+
+SQL> 
+SQL> SELECT qty from deliv
+  2  WHERE id_s = 'S1' AND id_p = 'P1' AND id_f = 'F1';
+
+       QTY
+----------
+       292
+
+SQL> 
+SQL> SELECT qty FROM deliv@oran
+  2  WHERE id_s = 'S3' AND id_p = 'P1' AND id_f = 'F3';
+
+       QTY
+----------
+       158
+
+SQL> 
+SQL> --c2 transfer 500 units in the other direction :
+SQL> 
+SQL> UPDATE deliv 
+  2  SET qty = qty + 500
+  3  WHERE id_s = 'S1' AND id_p = 'P1' AND id_f = 'F1';
+
+1 row updated.
+
+SQL> 
+SQL> UPDATE deliv@oran
+  2  SET qty = qty - 500
+  3  WHERE id_s = 'S3' AND id_p = 'P1' AND id_f = 'F3';
+
+Error starting at line : 84 in command -
+UPDATE deliv@oran
+SET qty = qty - 500
+WHERE id_s = 'S3' AND id_p = 'P1' AND id_f = 'F3'
+Error report -
+ORA-02290: check constraint (ORAN.CHK_QTY) violated
+ORA-02063: preceding line from ORAN
+
+https://docs.oracle.com/error-help/db/ora-02290/
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-02290/
+https://docs.oracle.com/error-help/db/ora-02063/
+SQL> 
+SQL> --here an error because CONSTRAINT chk_qty CHECK (qty > 0) violated 
+SQL> -- qty is 158 < 500
+SQL> 
+SQL> ROlLBACK;
+
+Rollback complete.
+
+SQL> 
+SQL> SELECT qty from deliv 
+  2  where id_s = 'S1' AND id_p = 'P1' AND id_f = 'F1';
+
+       QTY
+----------
+       292
+
+SQL> 
+SQL> SELECT qty FROM deliv@oran
+  2  WHERE id_s = 'S3' AND id_p = 'P1' AND id_f = 'F3';
+
+       QTY
+----------
+       158
+
+SQL> 
+SQL> 
+SQL> --c3-adding new sup
+SQL> INSERT INTO sup VALUES ('S6', 'Abdelmouneim', 20, 'Constantine');
+
+Error starting at line : 101 in command -
+INSERT INTO sup VALUES ('S6', 'Abdelmouneim', 20, 'Constantine')
+Error report -
+ORA-00001: unique constraint (CNE.SYS_C008228) violated
+
+https://docs.oracle.com/error-help/db/ora-00001/
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-00001/
+SQL> INSERT INTO sup@oran VALUES ('S6', 'Abdelmouneim', 20, 'Constantine');
+
+Error starting at line : 102 in command -
+INSERT INTO sup@oran VALUES ('S6', 'Abdelmouneim', 20, 'Constantine')
+Error report -
+ORA-00001: unique constraint (ORAN.SYS_C008220) violated
+ORA-02063: preceding line from ORAN
+
+https://docs.oracle.com/error-help/db/ora-00001/
+
+More Details :
+https://docs.oracle.com/error-help/db/ora-00001/
+https://docs.oracle.com/error-help/db/ora-02063/
+SQL> 
+SQL> COMMIT;
+
+Commit complete.
+
+SQL> 
+SQL> SELECT * FROM sup
+  2  WHERE id_s = 'S6';
+
+ID_S SNAME                              STATUS CITYS                         
+---- ------------------------------ ---------- ------------------------------
+S6   Abdelmouneim                           20 Constantine                   
+
+SQL> 
+SQL> SELECT * FROM sup@oran
+  2  WHERE id_s = 'S6';
+
+ID_S SNAME                              STATUS CITYS                         
+---- ------------------------------ ---------- ------------------------------
+S6   Abdelmouneim                           20 Constantine                   
+
+SQL> 
+SQL> 
+SQL> --Part D :
+SQL> 
+SQL> --d1- after c1 the qty in Constantine is 292 and 158 in Oran
+SQL> --we can prove it with the two select queries .
+SQL> 
+SQL> --d2- in c2 the error is ORA-02290: check constraint (ORAN.CHK_QTY) violated
+SQL> -- because we have a check constraint on qty that must be positive 
+SQL> --and while 500 > 158 the operation can't be 
+SQL> -- In the normal cases , the rollback undid the value of both updates because
+SQL> --they are in the same transaction but in mine the value didn't back to the 
+SQL> -- older value (292) until I updated it manualy and I don't know why .
+SQL> 
+SQL> --d3- since we have two changes on two different sites ,ORacle uses 2PC 
+SQL> --and the cne is the coordinator because the transaction was initiated from cne
+SQL> 
+SQL> --d4- Queries using only local Constantine data would still work,
+SQL> --such as SELECT * FROM fact and SELECT * FROM deliv.
+SQL> --Queries accessing Oran through @oran, or global views
+SQL> --(all_fact and all_deliv), would fail because Oran is unavailable.
+SQL> 
+SQL> 
+SQL> --Bonus :
+SQL> 
+SQL> --1- 
+SQL> SELECT id_s, SUM(qty) AS total_qty
+  2  FROM (
+  3      SELECT id_s, SUM(qty) AS qty
+  4      FROM deliv
+  5      GROUP BY id_s
+  6  
+  7      UNION ALL
+  8  
+  9      SELECT id_s, SUM(qty) AS qty
+ 10      FROM deliv@oran
+ 11      GROUP BY id_s
+ 12  )
+ 13  GROUP BY id_s;
+
+ID_S  TOTAL_QTY
+---- ----------
+S1          792
+S4          500
+S3          358
+
+SQL> 
+SQL> -- Each site computes its own SUM locally and only partial 
+SQL> --sums are transferred to Constantine.
+SQL> --Oran sends 3 rows instead of 4.
+SQL> --With 100,000 deliveries, Oran sends one row per distinct supplier.
+SQL> 
+SQL> --2-
+SQL> SELECT *
+  2  FROM total_by_sup@oran;
+
+ID_S  TOTAL_QTY
+---- ----------
+S1          100
+S3          358
+S4          300
+
+SQL> 
+SQL> --The view total_by_sup is created on the Oran site 
+SQL> --and the group by and sum operations are done in Oran.
+SQL> --Constantine receives only the total result for each supplier.
+SQL> 
+SQL> SPOOL OFF;
