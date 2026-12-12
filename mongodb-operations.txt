@@ -1,0 +1,134 @@
+Operations : 
+
+Operation 1: Search with filters and projection
+
+Objective: Find all passenger cars that use petrol and display only their 
+brand, model, year and fuel type :
+
+    db.vehicles.find(
+    {
+        type: "PassengerCar",
+        fuelType: "PETROL"
+    },
+    {
+        _id: 1,
+        brand: 1,
+        model: 1,
+        year: 1,
+        fuelType: 1
+    }
+    );
+
+Operation 2: Search inside an array
+
+    db.agencies.find(
+    {
+        AgencyPhone: "+213555000001"
+    },
+    {
+        _id: 1,
+        name: 1,
+        AgencyPhone: 1
+    }
+    );
+
+Operation 3: Update a document
+
+    db.clients.updateOne(
+    { _id: 1 },
+    {
+        $set: {
+        address: "New Address 01"
+        }
+    }
+    );
+
+Operation 4: Delete a document
+here we tried with a temporary field that I have inserted it first 
+
+    db.cities.insertOne({
+    _id: 999,
+    City_name: "Temporary Test City"
+    });
+
+then delete it :
+   
+    db.cities.deleteOne({
+    _id: 999 
+    });
+
+Operation 5: Find active rentals
+
+    db.rentals.find(
+    {
+        returnDate: null,
+        startDate: { $lte: new Date() }
+    },
+    {
+        _id: 1,
+        clientId: 1,
+        vehicleId: 1,
+        startDate: 1,
+        plannedEndDate: 1,
+        returnDate: 1
+    }
+    );
+
+Aggregation 1: Turnover per agency and per month
+
+    db.rentals.aggregate([
+    {
+        $group: {
+        _id: {
+            agencyId: "$pickupAgencyId",
+            month: {
+            $dateToString: {
+                format: "%Y-%m",
+                date: "$startDate"
+            }
+            }
+        },
+        totalTurnover: { $sum: "$amount" },
+        totalRentals: { $sum: 1 }
+        }
+    },
+    {
+        $sort: {
+        "_id.agencyId": 1,
+        "_id.month": 1
+        }
+    }
+    ]);
+
+Aggregation 2: Five most rented vehicle models
+    
+    db.rentals.aggregate([
+    {
+        $lookup: {
+        from: "vehicles",
+        localField: "vehicleId",
+        foreignField: "_id",
+        as: "vehicle"
+        }
+    },
+    {
+        $unwind: "$vehicle"
+    },
+    {
+        $group: {
+        _id: {
+            brand: "$vehicle.brand",
+            model: "$vehicle.model"
+        },
+        rentalCount: { $sum: 1 }
+        }
+    },
+    {
+        $sort: {
+        rentalCount: -1
+        }
+    },
+    {
+        $limit: 5
+    }
+    ]);
